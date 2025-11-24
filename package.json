@@ -1,0 +1,25 @@
+{
+  "name": "todo-pomodoro-app",
+  "version": "1.0.0",
+  "description": "一个功能丰富的待办事项管理和番茄钟应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package-win": "electron-packager . my-electron-app --platform=win32 --arch=x64 --out=dist/ --overwrite",
+    "build-win": "npx electron-packager . my-electron-app --platform=win32 --arch=x64 --out=dist/ --overwrite"
+  },
+  "keywords": [
+    "electron",
+    "todo",
+    "pomodoro",
+    "productivity"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@electron/packager": "^19.0.1",
+    "electron": "^39.2.3",
+    "electron-packager": "^17.1.2"
+  }
+}

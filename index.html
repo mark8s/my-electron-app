@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';" />
+    <title>待办事项 + 番茄钟</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🍅 待办事项 + 番茄钟</h1>
+            <div class="stats">
+                <span class="stat-item">总任务: <span id="totalTasks">0</span></span>
+                <span class="stat-item">已完成: <span id="completedTasks">0</span></span>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧：待办事项 -->
+            <div class="todo-section">
+                <div class="section-header">
+                    <h2>📝 待办事项</h2>
+                    <button class="btn btn-primary" id="addTaskBtn">+ 添加任务</button>
+                </div>
+                
+                <!-- 添加任务输入框 -->
+                <div class="add-task-form" id="addTaskForm" style="display: none;">
+                    <input type="text" id="taskInput" placeholder="输入任务内容..." />
+                    <div class="form-actions">
+                        <button class="btn btn-success" id="saveTaskBtn">保存</button>
+                        <button class="btn btn-secondary" id="cancelTaskBtn">取消</button>
+                    </div>
+                </div>
+
+                <!-- 任务列表 -->
+                <div class="task-list" id="taskList">
+                    <!-- 任务项将通过 JavaScript 动态添加 -->
+                </div>
+            </div>
+
+            <!-- 右侧：番茄钟 -->
+            <div class="pomodoro-section">
+                <div class="section-header">
+                    <h2>⏰ 番茄钟</h2>
+                </div>
+                
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <svg class="timer-svg" viewBox="0 0 200 200">
+                                <circle class="timer-bg" cx="100" cy="100" r="90" />
+                                <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="90" />
+                            </svg>
+                            <div class="timer-text">
+                                <div class="timer-time" id="timerTime">25:00</div>
+                                <div class="timer-label" id="timerLabel">专注时间</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="btn btn-timer" id="startBtn">开始</button>
+                        <button class="btn btn-timer" id="pauseBtn" disabled>暂停</button>
+                        <button class="btn btn-timer" id="resetBtn">重置</button>
+                    </div>
+
+                    <div class="timer-presets">
+                        <button class="preset-btn active" data-minutes="25">25分钟</button>
+                        <button class="preset-btn" data-minutes="15">15分钟</button>
+                        <button class="preset-btn" data-minutes="5">5分钟</button>
+                    </div>
+
+                    <div class="pomodoro-stats">
+                        <div class="stat-box">
+                            <div class="stat-value" id="todayPomodoros">0</div>
+                            <div class="stat-label">今日完成</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
